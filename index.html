@@ -255,11 +255,75 @@
   .contact .big-link:hover, .contact .line:hover { color: var(--orange); }
   .contact .line:hover { border-bottom-color: var(--orange); }
 
+  /* calls to action that lead to the enquiry form */
+  .cta {
+    display: inline-block; margin-top: 40px; background: var(--orange); color: var(--black); font-weight: 600; font-size: 16px;
+    line-height: 1.2; text-decoration: none; padding: 17px 28px; transition: background .2s;
+  }
+  .cta:hover { background: var(--on-dark); }
+  .go {
+    display: inline-block; margin-top: 4px; font-weight: 500; text-decoration-line: underline; text-decoration-color: var(--orange);
+    text-decoration-thickness: 2px; text-underline-offset: 6px; transition: color .2s;
+  }
+  .go:hover { color: var(--orange); }
+
+  /* enquiry form */
+  .contact .wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .contact .side { position: sticky; top: 128px; }
+  .contact .side .lead + .k { margin-top: 44px; }
+  .contact .side .big-link { font-size: clamp(17px, 1.75vw, 21px); }
+  .enquiry { background: var(--tint); border-top: 4px solid var(--orange); padding: 44px 44px 40px; }
+  .enquiry form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 22px; }
+  .enquiry .full { grid-column: 1 / -1; }
+  .enquiry fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .enquiry label, .enquiry legend { display: block; padding: 0; margin: 0 0 8px; font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--ink); }
+  .enquiry .opt { color: var(--faint); font-weight: 400; }
+  .enquiry .hint { margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--faint); }
+  .enquiry input:not([type=radio]):not([type=checkbox]), .enquiry select, .enquiry textarea {
+    width: 100%; min-height: 52px; font: 400 17px/1.4 var(--text); color: var(--ink); background-color: var(--paper);
+    border: 1px solid #8b8783; border-radius: 0; padding: 13px 14px; -webkit-appearance: none; appearance: none; transition: border-color .15s, box-shadow .15s;
+  }
+  .enquiry select {
+    padding-right: 42px; background-repeat: no-repeat; background-position: right 16px center;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230a0a0a' stroke-width='2'/%3E%3C/svg%3E");
+  }
+  .enquiry textarea { min-height: 148px; resize: vertical; display: block; }
+  .enquiry input:not([type=radio]):focus, .enquiry select:focus, .enquiry textarea:focus { outline: none; border-color: var(--ink); box-shadow: inset 0 -3px 0 var(--orange); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chips label { margin: 0; position: relative; cursor: pointer; }
+  .chips input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .chips span { display: flex; align-items: center; min-height: 46px; padding: 0 17px; border: 1px solid #8b8783; background: var(--paper); font-size: 16px; font-weight: 400; transition: background .15s, color .15s, border-color .15s; }
+  .chips label:hover span { border-color: var(--ink); }
+  .chips input:checked + span { background: var(--black); border-color: var(--black); color: var(--on-dark); box-shadow: inset 0 -3px 0 var(--orange); }
+  .chips input:focus-visible + span { outline: 2px solid var(--orange); outline-offset: 3px; }
+  .enquiry .err { display: none; margin-top: 8px; font-size: 14.5px; line-height: 1.45; font-weight: 500; color: #a81e14; }
+  .enquiry .bad .err { display: block; }
+  .enquiry .bad input:not([type=radio]), .enquiry .bad textarea { border-color: #a81e14; }
+  .enquiry .trap { position: absolute; left: -9999px; }
+  .enquiry button {
+    border: 0; border-radius: 0; background: var(--black); color: var(--on-dark); font: 600 17px/1.2 var(--text); padding: 19px 34px; min-height: 58px; cursor: pointer;
+    box-shadow: inset 0 -4px 0 var(--orange); transition: background .2s, color .2s;
+  }
+  .enquiry button:hover { background: var(--orange); color: var(--black); }
+  .enquiry button:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+  .enquiry button[disabled] { opacity: .6; cursor: default; }
+  .enquiry .send { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; }
+  .enquiry .send p { flex: 1 1 240px; font-size: 14px; line-height: 1.55; color: var(--faint); }
+  .enquiry .problem { padding: 16px 18px; background: var(--paper); border-left: 4px solid #a81e14; font-size: 16px; line-height: 1.55; }
+  .enquiry .done h3 { font-size: clamp(28px, 3.5vw, 40px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 600; margin: 0 0 18px; outline: none; }
+  .enquiry .done p { color: var(--soft); font-size: 18px; max-width: 42ch; overflow-wrap: anywhere; }
+  .enquiry .done .drawings { margin-top: 34px; padding-top: 28px; border-top: 1px solid #d3cec8; }
+  .enquiry .done .drawings p:first-child { color: var(--ink); font-weight: 500; margin-bottom: 4px; }
+  .enquiry .done .cta { margin-top: 22px; }
+  .enquiry .done .cta:hover { background: var(--black); color: var(--on-dark); }
+
   /* footer */
   footer { background: var(--black-2); color: var(--on-dark-faint); border-top: 4px solid var(--orange); }
   footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding-block: 44px; }
   footer p { font-size: 12.5px; line-height: 1.9; }
   footer strong { color: var(--on-dark); font-weight: 600; }
+  footer a { text-decoration-color: var(--on-dark-faint); text-underline-offset: 3px; }
+  footer a:hover { color: var(--on-dark); }
   footer svg { flex: none; }
 
   @media (max-width: 1040px) {
@@ -291,7 +355,10 @@
     .gallery { gap: 28px 12px; margin-top: 48px; }
     .also { margin-top: 64px; }
     .band .wrap, .contact .wrap, .reels .wrap { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-    .band .col, .contact .col { padding-top: 0; }
+    .band .col { padding-top: 0; }
+    .contact .side { position: static; }
+    .contact .side .lead + .k { margin-top: 32px; }
+    .enquiry { padding: 32px 24px; margin-inline: -24px; }
     .reel-row { gap: 12px; }
     footer .wrap { flex-direction: column; align-items: flex-start; gap: 24px; }
   }
@@ -306,6 +373,9 @@
     .reel button svg { width: 20px; height: 20px; margin-left: 3px; }
   }
   @media (max-width: 560px) {
+    .enquiry form { grid-template-columns: minmax(0, 1fr); }
+    .enquiry button { width: 100%; }
+    .cta { margin-top: 32px; }
     .gallery { grid-template-columns: minmax(0, 1fr); }
     .statement p.lede { font-size: 24px; }
   }
@@ -314,7 +384,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .slot img, .reel button { transition: none; }
+    .slot img, .reel button, .cta, .go, .enquiry * { transition: none; }
     .slot:hover img { transform: none; }
   }
 </style>
@@ -349,6 +419,7 @@
         <div class="rule"></div>
         <h1>We fit out luxury commercial interiors and theatres in London, and then we look after them.</h1>
         <p class="sub"><strong>Karnak Developments</strong>. Fit out, refurbishment, maintenance and consultancy.</p>
+        <a class="cta" href="#contact">Get a price</a>
       </div>
       <figure class="hero-photo">
         <div class="frame">
@@ -371,6 +442,7 @@
         <h2 class="eyebrow">Boutiques and luxury retail</h2>
         <div>
           <p class="big">We fit out, refurbish and maintain luxury shops, mostly out of hours.</p>
+          <a class="go" href="#contact" data-job="Shop fit out">Get a price for your shop</a>
         </div>
       </div>
 
@@ -399,6 +471,7 @@
         <h2 class="eyebrow">Theatres, bars and commercial buildings</h2>
         <div>
           <p class="big">We fitted out the bar at the Yard Theatre in three and a half weeks.</p>
+          <a class="go" href="#contact" data-job="Commercial fit out">Get a price for your fit out</a>
         </div>
       </div>
 
@@ -548,22 +621,99 @@
       </div>
       <div class="col">
         <p>We look after boutiques in the West End and the Yard Theatre in Hackney Wick. Call us out and pay for the time we're there, or we can agree a schedule and a price for the year.</p>
+        <a class="go" href="#contact" data-job="Repair or maintenance">Ask for a callout</a>
       </div>
     </div>
   </section>
 
   <section class="contact" id="contact">
     <div class="wrap">
-      <div>
+      <div class="side">
         <h2 class="eyebrow">Contact</h2>
         <p class="big">Send us the drawings, or tell us what you need.</p>
         <p class="lead">We'll come back with a price and a programme.</p>
-      </div>
-      <div class="col">
         <p class="k">Email</p>
         <a class="big-link" href="mailto:info@KarnakDevelopmentsLTD.co.uk">info@KarnakDevelopmentsLTD.co.uk</a>
         <p class="k">Instagram</p>
         <a class="line last" href="https://www.instagram.com/karnakdevelopmentsltd/">@karnakdevelopmentsltd</a>
+      </div>
+
+      <div class="enquiry">
+        <form id="enquiry" action="mailto:info@KarnakDevelopmentsLTD.co.uk" method="post" enctype="text/plain">
+          <fieldset class="full">
+            <legend>What's the job?</legend>
+            <div class="chips">
+              <label><input type="radio" name="Job" id="job-shop" value="Shop fit out"><span>Shop fit out</span></label>
+              <label><input type="radio" name="Job" id="job-commercial" value="Commercial fit out"><span>Commercial fit out</span></label>
+              <label><input type="radio" name="Job" id="job-repair" value="Repair or maintenance"><span>Repair or maintenance</span></label>
+              <label><input type="radio" name="Job" id="job-joinery" value="Joinery"><span>Joinery</span></label>
+              <label><input type="radio" name="Job" id="job-other" value="Something else"><span>Something else</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="Name" type="text" autocomplete="name" required aria-describedby="e-name">
+            <p class="err" id="e-name">Please put your name in.</p>
+          </div>
+          <div class="field">
+            <label for="f-company">Company <span class="opt">(optional)</span></label>
+            <input id="f-company" name="Company" type="text" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="Email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email">
+            <p class="err" id="e-email">Please check your email address, so we can reply.</p>
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone <span class="opt">(optional)</span></label>
+            <input id="f-phone" name="Phone" type="tel" autocomplete="tel" inputmode="tel">
+          </div>
+          <div class="field">
+            <label for="f-where">Where is it?</label>
+            <input id="f-where" name="Where" type="text" placeholder="Postcode or area" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="f-when">When do you need it?</label>
+            <select id="f-when" name="When">
+              <option value="">Not sure yet</option>
+              <option>As soon as possible</option>
+              <option>In the next month</option>
+              <option>In the next three months</option>
+              <option>Later than that</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="f-details">What needs doing?</label>
+            <textarea id="f-details" name="Details" rows="5" required aria-describedby="e-details"></textarea>
+            <p class="err" id="e-details">Please tell us a bit about the job.</p>
+          </div>
+          <div class="field full">
+            <label for="f-drawings">Link to your drawings <span class="opt">(optional)</span></label>
+            <input id="f-drawings" name="Drawings" type="text" inputmode="url" placeholder="Dropbox, WeTransfer or similar" autocomplete="off" aria-describedby="h-drawings">
+            <p class="hint" id="h-drawings">Or email them to us once you've sent this.</p>
+          </div>
+
+          <div class="trap" aria-hidden="true"><label>Leave this empty <input type="checkbox" name="_honeypot" id="f-trap" tabindex="-1" autocomplete="off"></label></div>
+
+          <div class="problem full" id="problem" role="alert" hidden></div>
+
+          <div class="send full">
+            <button type="submit" id="f-send">Send enquiry</button>
+            <p>We only use your details to answer your enquiry. <a href="privacy.html">Privacy notice</a></p>
+          </div>
+        </form>
+
+        <div class="done" id="done" hidden>
+          <h3 tabindex="-1" id="done-title">Thanks. That's with us.</h3>
+          <p id="done-text">We'll read it and come back to you.</p>
+          <div class="drawings">
+            <p>Got drawings or photos?</p>
+            <p>Email them over and we'll put them with your enquiry.</p>
+            <a class="cta" id="done-mail" href="mailto:info@KarnakDevelopmentsLTD.co.uk">Email your drawings</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -572,7 +722,7 @@
 
 <footer>
   <div class="wrap">
-    <p><strong>Karnak Developments Ltd</strong><br>Registered in England and Wales · Company No. 16790788 · VAT No. 522 4639 02<br>Registered office: Robert Court, 2 Hayling Way, Edgware, HA8 8BN<br>info@KarnakDevelopmentsLTD.co.uk</p>
+    <p><strong>Karnak Developments Ltd</strong><br>Registered in England and Wales · Company No. 16790788 · VAT No. 522 4639 02<br>Registered office: Robert Court, 2 Hayling Way, Edgware, HA8 8BN<br>info@KarnakDevelopmentsLTD.co.uk · <a href="privacy.html">Privacy notice</a></p>
     <svg width="72" height="72" viewBox="0 0 120 120" role="img" aria-label="KD 28">
       <rect x="3" y="3" width="114" height="114" rx="10" fill="#0a0a0a" stroke="#E8720C" stroke-width="3"/>
       <text x="60" y="58" text-anchor="middle" fill="#E8720C" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="2">KD</text>
@@ -593,6 +743,89 @@
       if (playing && playing.catch) playing.catch(function () { button.hidden = false; video.controls = false; });
     });
   });
+
+  /* Enquiry form. Formspark delivers it to info@. FORM_ID is the ID from the Formspark dashboard and is safe to be public.
+     With no ID, or if sending fails, the enquiry opens in the visitor's own email instead, so nothing is lost. */
+  (function () {
+    var FORM_ID = '';
+    var TO = 'info@KarnakDevelopmentsLTD.co.uk';
+    var form = document.getElementById('enquiry'), button = document.getElementById('f-send');
+    var problem = document.getElementById('problem'), done = document.getElementById('done');
+    form.noValidate = true;
+
+    document.querySelectorAll('[data-job]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        var chip = form.querySelector('input[name="Job"][value="' + link.dataset.job + '"]');
+        if (chip) chip.checked = true;
+      });
+    });
+
+    function value(name) { var f = form.elements[name]; return f && f.value ? f.value.trim() : ''; }
+    function check(field) {
+      var ok = field.value.trim() !== '' && field.validity.valid;
+      field.closest('.field').classList.toggle('bad', !ok);
+      field.setAttribute('aria-invalid', String(!ok));
+      return ok;
+    }
+    var required = Array.prototype.slice.call(form.querySelectorAll('[required]'));
+    required.forEach(function (field) {
+      field.addEventListener('input', function () { if (field.closest('.field').classList.contains('bad')) check(field); });
+    });
+
+    /* Says whether the visit came from a Google ad or another website. No cookies. */
+    function foundUs() {
+      var q = location.search, source = /[?&]utm_source=([^&]+)/.exec(q);
+      if (/[?&](gclid|gbraid|wbraid|gad_source)=/.test(q)) return 'Google ad';
+      if (source) { try { return decodeURIComponent(source[1]).slice(0, 60); } catch (e) { return 'Link with a source tag'; } }
+      try { var host = new URL(document.referrer).hostname; if (host && host !== location.hostname) return host; } catch (e) {}
+      return 'Typed in or bookmarked';
+    }
+
+    function enquiry() {
+      var out = {};
+      ['Job', 'Name', 'Company', 'Email', 'Phone', 'Where', 'When', 'Details', 'Drawings'].forEach(function (k) { if (value(k)) out[k] = value(k); });
+      out['Found us through'] = foundUs();
+      return out;
+    }
+    function subject() { return 'Website enquiry: ' + [value('Job'), value('Where'), value('Name')].filter(Boolean).join(', '); }
+    function mailLink(sub, body) { return 'mailto:' + TO + '?subject=' + encodeURIComponent(sub) + (body ? '&body=' + encodeURIComponent(body) : ''); }
+    function asText(data) { return Object.keys(data).map(function (k) { return k + ': ' + data[k]; }).join('\r\n'); }
+
+    function finish() {
+      document.getElementById('done-text').textContent = "We'll read it and come back to you at " + value('Email') + '.';
+      document.getElementById('done-mail').href = mailLink('Drawings: ' + [value('Job'), value('Where'), value('Name')].filter(Boolean).join(', '));
+      form.hidden = true; done.hidden = false;
+      document.getElementById('done-title').focus({ preventScroll: true });
+      document.getElementById('contact').scrollIntoView({ block: 'start' });
+      if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead');
+      form.reset();
+    }
+    function fallback(message) {
+      problem.textContent = message + ' ';
+      var link = document.createElement('a');
+      link.href = mailLink(subject(), asText(enquiry())); link.textContent = 'Email it to us instead';
+      problem.appendChild(link); problem.hidden = false;
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      problem.hidden = true;
+      var bad = required.filter(function (field) { return !check(field); });
+      if (bad.length) { bad[0].focus(); return; }
+      if (document.getElementById('f-trap').checked) { finish(); return; }
+
+      var data = enquiry();
+      if (!FORM_ID) { location.href = mailLink(subject(), asText(data)); fallback("Your email should have opened with this filled in. If it hasn't,"); return; }
+
+      button.disabled = true; button.textContent = 'Sending';
+      data._email = { from: 'Karnak website', subject: subject(), replyto: value('Email') };
+      fetch('https://submit-form.com/' + FORM_ID, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data)
+      }).then(function (res) { if (!res.ok) throw new Error(res.status); finish(); })
+        .catch(function () { fallback("Sorry, that didn't send."); })
+        .then(function () { button.disabled = false; button.textContent = 'Send enquiry'; });
+    });
+  })();
 </script>
 
 </body>
